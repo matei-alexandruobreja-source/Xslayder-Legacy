@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>xSlayder Legacy - Istoria Completă și Trivia</title>
+    <meta name="description" content="Descoperă istoria legendară a lui xSlayder (Marius Andronie). De la Minecraft și Happy Wheels la Barosăneală, Dacia 1310 și BMW i8. Testează-ți cunoștințele cu Trivia!">
+    <meta name="keywords" content="xSlayder, Marius Andronie, xSlayder Legacy, istorie xSlayder, Barosaneala, Dacia 1310, iRaphahell, Minecraft Romania, Granny Extreme, YouTube Romania">
+    <meta name="author" content="Fan xSlayder">
+    <meta name="robots" content="index, follow">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-main: #050505;
+            --card-bg: #121212;
+            --border-color: rgba(255, 255, 255, 0.1);
+            
+            /* Culori Neon */
+            --c-music: #d63031; 
+            --c-auto: #e67e22; 
+            --c-funny: #f1c40f; 
+            --c-game: #00b894; 
+            --c-rich: #0984e3; 
+            --c-old: #6c5ce7; 
+            
+            --text-white: #ffffff;
+            --text-gray: #b2bec3;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-white);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(230, 126, 34, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(9, 132, 227, 0.1) 0%, transparent 40%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        /* --- ECRANUL DE INTRARE (INTRO OVERLAY) --- */
+        #intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000000;
+            background-image: radial-gradient(circle, rgba(20,20,20,1) 0%, rgba(0,0,0,1) 100%);
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: opacity 1s ease, visibility 1s;
+            padding: 20px;
+        }
+
+        /* STIL PENTRU GIF-UL DIN INTRO */
+        .intro-gif {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 4px solid var(--c-game);
+            box-shadow: 0 0 40px rgba(0, 184, 148, 0.5);
+            margin-bottom: 30px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .intro-title {
+            font-size: 4rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            background: linear-gradient(to right, #fff, var(--c-game));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            text-shadow: 0 0 50px rgba(0, 184, 148, 0.3);
+            animation: glow-text 3s infinite alternate;
+        }
+
+        .intro-subtitle {
+            color: var(--text-gray);
+            font-size: 1.2rem;
+            margin-bottom: 60px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .start-btn {
+            background: transparent;
+            color: #fff;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 20px 40px;
+            border: 2px solid var(--c-auto);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(230, 126, 34, 0.2);
+            animation: pulse-btn 2s infinite;
+            max-width: 90%;
+            line-height: 1.4;
+        }
+
+        .start-btn:hover {
+            background: var(--c-auto);
+            color: black;
+            box-shadow: 0 0 50px rgba(230, 126, 34, 0.6);
+            transform: scale(1.05);
+        }
+
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-15px); } 100% { transform: translateY(0px); } }
+        @keyframes glow-text { from { text-shadow: 0 0 20px rgba(0,0,0,0); } to { text-shadow: 0 0 40px rgba(0, 184, 148, 0.5); } }
+        @keyframes pulse-btn { 0% { box-shadow: 0 0 0 0 rgba(230, 126, 34, 0.4); } 70% { box-shadow: 0 0 0 15px rgba(230, 126, 34, 0); } 100% { box-shadow: 0 0 0 0 rgba(230, 126, 34, 0); } }
+
+
+        /* --- CONTINUTUL PRINCIPAL --- */
+        #main-site {
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        header { text-align: center; margin: 40px 0 20px; }
+        h1 { font-size: 3.5rem; text-transform: uppercase; letter-spacing: -2px; background: linear-gradient(to right, #fff, var(--c-auto)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0; font-weight: 900; text-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .subtitle-main { color: var(--text-gray); font-size: 1.2rem; margin-top: 10px; letter-spacing: 1px; }
+
+        /* --- STIL PENTRU GIF-UL DIN MAIN SCREEN --- */
+        .main-header-gif {
+            display: block;
+            margin: 0 auto 30px auto;
+            width: 250px;
+            height: auto;
+            border-radius: 20px;
+            border: 3px solid var(--c-music);
+            box-shadow: 0 0 30px rgba(214, 48, 49, 0.4);
+            transition: transform 0.3s ease;
+        }
+        
+        .main-header-gif:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        /* --- BIO SECTION --- */
+        .bio-section {
+            max-width: 1000px;
+            margin: 0 auto 60px auto;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(15px);
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        .bio-text { font-size: 1.15rem; line-height: 1.8; color: #e0e0e0; margin-bottom: 40px; font-weight: 300; }
+        .highlight-text { color: white; font-weight: 700; text-shadow: 0 0 10px rgba(255,255,255,0.3); }
+        .highlight-orange { color: var(--c-auto); font-weight: 700; }
+        .highlight-purple { color: var(--c-old); font-weight: 700; }
+        .highlight-green { color: var(--c-game); font-weight: 700; }
+
+        .stats-row { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .stat-card { background: rgba(0,0,0,0.4); padding: 15px 30px; border-radius: 12px; border: 1px solid var(--c-game); min-width: 160px; transition: transform 0.3s; }
+        .stat-card:hover { transform: translateY(-5px); background: rgba(0, 184, 148, 0.1); }
+        .stat-label { display: block; font-size: 0.75rem; color: var(--text-gray); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
+        .stat-value { display: block; font-size: 1.2rem; font-weight: 700; color: white; }
+
+        /* --- TABEL VIDEO --- */
+        .table-container { max-width: 1300px; margin: 0 auto 100px auto; background: rgba(18, 18, 18, 0.8); border: 1px solid var(--border-color); border-radius: 20px; box-shadow: 0 30px 60px rgba(0,0,0,0.8); overflow: hidden; backdrop-filter: blur(10px); }
+        table { width: 100%; border-collapse: collapse; }
+        thead { background: rgba(255,255,255,0.03); border-bottom: 2px solid var(--border-color); }
+        th { text-align: left; padding: 25px; color: var(--text-gray); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; }
+        td { padding: 20px 25px; vertical-align: middle; border-bottom: 1px solid var(--border-color); transition: background 0.3s; }
+        tbody tr:hover { background: rgba(255,255,255,0.02); }
+
+        .video-link { display: block; text-decoration: none; cursor: pointer; }
+        .video-box { position: relative; width: 200px; height: 112px; border-radius: 12px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.5); border: 2px solid rgba(255,255,255,0.1); transition: all 0.3s ease; }
+        .video-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+        .play-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; opacity: 0.8; transition: all 0.3s ease; }
+        .video-link:hover .video-box { border-color: var(--c-auto); transform: scale(1.02); box-shadow: 0 10px 25px rgba(0,0,0,0.6); }
+        .video-link:hover .video-img { transform: scale(1.1); }
+        .video-link:hover .play-overlay { background: rgba(0,0,0,0.2); }
+        .video-link:hover .play-overlay i { transform: scale(1.2); color: var(--c-auto); }
+
+        .title { display: block; font-size: 1.4rem; font-weight: 700; color: white; margin-bottom: 8px; }
+        .desc { color: var(--text-gray); font-size: 0.95rem; line-height: 1.5; }
+        .badge { padding: 6px 14px; border-radius: 50px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; display: inline-block; box-shadow: 0 0 10px rgba(0,0,0,0.2); }
+        .b-auto { background: rgba(230, 126, 34, 0.15); color: var(--c-auto); border: 1px solid var(--c-auto); }
+        .b-music { background: rgba(214, 48, 49, 0.15); color: var(--c-music); border: 1px solid var(--c-music); }
+        .b-funny { background: rgba(241, 196, 15, 0.15); color: var(--c-funny); border: 1px solid var(--c-funny); }
+        .b-game { background: rgba(0, 184, 148, 0.15); color: var(--c-game); border: 1px solid var(--c-game); }
+        .b-rich { background: rgba(9, 132, 227, 0.15); color: var(--c-rich); border: 1px solid var(--c-rich); }
+        .b-old { background: rgba(108, 92, 231, 0.15); color: var(--c-old); border: 1px solid var(--c-old); }
+
+        .trivia-section { max-width: 800px; margin: 0 auto 50px auto; text-align: center; }
+        .trivia-title { font-size: 2.5rem; margin-bottom: 40px; color: var(--c-funny); text-transform: uppercase; letter-spacing: 3px; text-shadow: 0 0 20px rgba(241, 196, 15, 0.3); }
+        .question-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 20px; padding: 30px; margin-bottom: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); text-align: left; transition: transform 0.3s; }
+        .question-card:hover { transform: translateY(-5px); border-color: rgba(255,255,255,0.2); }
+        .q-text { font-size: 1.3rem; font-weight: bold; margin-bottom: 20px; color: #fff; border-left: 4px solid var(--c-auto); padding-left: 15px; }
+        .answers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .ans-btn { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 15px; border-radius: 10px; color: var(--text-gray); font-family: 'Outfit', sans-serif; font-size: 1rem; cursor: pointer; transition: all 0.2s; text-align: center; }
+        .ans-btn:hover { background: rgba(255,255,255,0.1); color: white; }
+        .ans-btn.correct { background: var(--c-game) !important; color: #fff !important; border-color: var(--c-game) !important; box-shadow: 0 0 15px var(--c-game); }
+        .ans-btn.wrong { background: var(--c-music) !important; color: #fff !important; border-color: var(--c-music) !important; opacity: 0.6; }
+
+        @media (max-width: 850px) {
+            .intro-gif { width: 150px; height: 150px; }
+            .intro-title { font-size: 2.5rem; }
+            .start-btn { font-size: 0.9rem; padding: 15px 25px; }
+            .bio-text { font-size: 1rem; padding: 0; }
+            .main-header-gif { width: 200px; }
+            thead { display: none; }
+            .table-container { background: transparent; border: none; box-shadow: none; }
+            table, tbody, tr, td { display: block; width: 100%; box-sizing: border-box; }
+            tr { background: var(--card-bg); margin-bottom: 30px; border-radius: 16px; border: 1px solid var(--border-color); overflow: hidden; position: relative; }
+            td:first-child { padding: 0; height: 200px; border: none; }
+            .video-link, .video-box { width: 100%; height: 100%; border-radius: 0; border: none; }
+            .play-overlay::after { content: "VIZIONEAZĂ"; color: white; font-weight: bold; font-size: 0.9rem; margin-left: 10px; letter-spacing: 2px; }
+            td:nth-child(2) { padding: 20px 20px 10px 20px; border: none; }
+            .title { font-size: 1.6rem; margin-bottom: 10px; }
+            td:nth-child(3), td:nth-child(4) { display: inline-block; padding: 5px 20px 20px 20px; border: none; }
+            td:last-child { display: none; }
+            .answers-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="intro-overlay">
+        <img src="statisticile-brawl-stars.gif" alt="xSlayder GIF" class="intro-gif">
+
+        <h1 class="intro-title">xSLAYDER LEGACY</h1>
+        <p class="intro-subtitle">O colecție a momentelor virale</p>
+        
+        <button class="start-btn" onclick="enterSite()">
+            <i class="fas fa-play"></i>&nbsp; Descoperă Istoria & Evoluția lui xSlayder
+        </button>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="muzica.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="main-site">
+        
+        <header>
+            <h1>xSlayder Legacy</h1>
+            <p class="subtitle-main">Istoria completă a canalului</p>
+        </header>
+
+        <img src="statisticile-brawl-stars.gif" alt="xSlayder Funny Moment" class="main-header-gif">
+
+        <div class="bio-section">
+            <p class="bio-text">
+                Cunoscut sub numele real de <span class="highlight-text">Marius Andronie</span>, <b>xSlayder</b> este unul dintre pilonii gaming-ului românesc. A debutat pe YouTube în jurul anului <b>2012</b>, captivând publicul cu Let's Play-uri amuzante din <i>Happy Wheels</i>, construind rapid o comunitate loială prin stilul său autentic și reacțiile vulcanice.
+                <br><br>
+                De-a lungul anilor, a evoluat constant, dominând trending-ul cu serii de <span class="highlight-purple">Minecraft, Granny, GTA V</span> și <span class="highlight-purple">CS:GO</span>. Este recunoscut pentru colaborările legendare cu <b>iRaphahell</b> și prezența constantă la evenimente majore precum <span class="highlight-green">Bucharest Gaming Week</span> și galele <b>Gaming Video Awards</b>. 
+                Cu o prezență activă de peste un deceniu, xSlayder rămâne un creator iconic cu peste 1.5 milioane de abonați.
+            </p>
+
+            <div class="stats-row">
+                <div class="stat-card">
+                    <span class="stat-label">Nume Real</span>
+                    <span class="stat-value">Marius Andronie</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Data Nașterii</span>
+                    <span class="stat-value">26 Oct. 1993</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Abonați</span>
+                    <span class="stat-value">1.5M+</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Debut</span>
+                    <span class="stat-value">2012</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 240px;">Video (Click to Play)</th>
+                        <th>Legendary Moment</th>
+                        <th>Categorie</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    <tr>
+                        <td>
+                            <a href="https://youtu.be/CriICgpcWjM?si=-qd1W934urSTMQkt" target="_blank" class="video-link">
+                                <div class="video-box" style="border-color: var(--c-auto);">
+                                    <img src="https://img.youtube.com/vi/CriICgpcWjM/maxresdefault.jpg" class="video-img" alt="Dacia 1310">
+                                    <div class="play-overlay"><i class="fas fa-play fa-3x" style="color:#fff"></i></div>
+                                </div>
+                            </a>
+                        </td>
+                        <td>
+                            <span class="title">Proiectul Dacia 1310</span>
+                            <span class="desc">Vlogul istoric în care a prezentat Dacia 1310. "Prima iubire a lui xSlayder" și începutul seriei de tuning.</span>
+                        </td>
+                        <td><span class="badge b-auto"><i class="fas fa-car"></i> Auto Vlog</span></td>
+                        <td><span style="color:var(--c-auto); font-weight:bold">ICONIC</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <a href="https://youtu.be/57Vv9bMZ2NU?si=BJ1S18WReCpn796X" target="_blank" class="video-link">
+                                <div class="video-box" style="border-color: var(--c-music);">
+                                    <img src="https://img.youtube.com/vi/57Vv9bMZ2NU/maxresdefault.jpg" class="video-img" alt="Muzica">
+                                    <div class="play-overlay"><i class="fas fa-play fa-3x" style="color:#fff"></i></div>
+                                </div>
+                            </a>
+                        </td>
+                        <td>
+                            <span class="title">Hitul "Frumușeii Mei"</span>
+                            <span class="desc">Piesa care a rupt topurile și a rămas imnul comunității.</span>
+                        </td>
+                        <td><span class="badge b-music"><i class="fas fa-music"></i> Music Hit</span></td>
+                        <td><span style="color:var(--c-music); font-weight:bold">LEGENDARY</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <a href="https://youtu.be/Bk3OWLgGimM?si=aFfIctVkNd8938Vz" target="_blank" class="video-link">
+                                <div class="video-box" style="border-color: var(--c-game);">
+                                    <img src="https://img.youtube.com/vi/Bk3OWLgGimM/maxresdefault.jpg" class="video-img" alt="Granny">
+                                    <div class="play-overlay"><i class="fas fa-play fa-3x" style="color:#fff"></i></div>
+                                </div>
+                            </a>
+                        </td>
+                        <td>
+                            <span class="title">Primul din România care termină Extreme</span>
+                            <span class="desc">Momentul istoric la Granny. Nimeni nu credea că e posibil, dar xSlayder a reușit.</span>
+                        </td>
+                        <td><span class="badge b-game"><i class="fas fa-ghost"></i> Horror</span></td>
+                        <td><span style="color:var(--c-game); font-weight:bold">#1 ROMANIA</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <a href="https://youtu.be/sXvuGMZXqSA?si=U3VBqEPsV1Cjrpcg" target="_blank" class="video-link">
+                                <div class="video-box" style="border-color: var(--c-game);">
+                                    <img src="https://img.youtube.com/vi/sXvuGMZXqSA/maxresdefault.jpg" class="video-img" alt="BMW i8 Forza">
+                                    <div class="play-overlay"><i class="fas fa-play fa-3x" style="color:#fff"></i></div>
+                                </div>
+                            </a>
+                        </td>
+                        <td>
+                            <span class="title">BMW i8 în Forza Horizon</span>
+                            <span class="desc">Visul devenit realitate în gaming. Test drive cu mașina de vis în universul Forza.</span>
+                        </td>
+                        <td><span class="badge b-game"><i class="fas fa-gamepad"></i> Gaming</span></td>
+                        <td><span style="color:var(--c-game); font-weight:bold">DREAM CAR</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <a href="https://www.youtube.com/watch?v=m5bSb3hyVRo" target="_blank" class="video-link">
+                                <div class="video-box" style="border-color: var(--c-funny);">
+                                    <img src="https://img.youtube.com/vi/m5bSb3hyVRo/mqdefault.jpg" class="video-img" alt="Parodii">
+                                    <div class="play-overlay"><i class="fas fa-play fa-3x" style="color:#fff"></i></div>
+                                </div>
+                            </a>
+                        </td>
+                        <td>
+                            <span class="title">Seria de Parodii & Schițe</span>
+                            <span class="desc">Episoadele de comedie care au generat mii de meme-uri.</span>
+                        </td>
+                        <td><span class="badge b-funny"><i class="fas fa-theater-masks"></i> Comedy</span></td>
+                        <td><span style="color:var(--c-funny); font-weight:bold">VIRAL</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <a href="https://youtube.com/shorts/t1uQvzPs_u4?si=p5xvFdtSvA-JV9EU" target="_blank" class="video-link">
+                                <div class="video-box" style="border-color: var(--c-funny);">
+                                    <img src="https://img.youtube.com/vi/t1uQvzPs_u4/maxresdefault.jpg" class="video-img" alt="Lubenite">
+                                    <div class="play-overlay"><i class="fas fa-play fa-3x" style="color:#fff"></i></div>
+                                </div>
+                            </a>
+                        </td>
+                        <td>
+                            <span class="title">67 Lubenițe & Granny (Short)</span>
+                            <span class="desc">Problema de matematică imposibilă. "Cine cumpără 67 de pepeni?!"</span>
+                        </td>
+                        <td><span class="badge b-funny"><i class="fas fa-laugh"></i> Meme</span></td>
+                        <td><span style="color:var(--c-funny); font-weight:bold">CLASSIC</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <a href="https://youtu.be/DpCnZO1KbNU?si=NMs2lB3WDEMACILK" target="_blank" class="video-link">
+                                <div class="video-box" style="border-color: var(--c-old);">
+                                    <img src="https://img.youtube.com/vi/DpCnZO1KbNU/maxresdefault.jpg" class="video-img" alt="Minecraft">
+                                    <div class="play-overlay"><i class="fas fa-play fa-3x" style="color:#fff"></i></div>
+                                </div>
+                            </a>
+                        </td>
+                        <td>
+                            <span class="title">Era Minecraft</span>
+                            <span class="desc">Zilele bune de Minecraft. SkyWars și momentele de la începutul canalului.</span>
+                        </td>
+                        <td><span class="badge b-old"><i class="fas fa-cube"></i> Nostalgie</span></td>
+                        <td><span style="color:var(--c-old); font-weight:bold">ORIGINS</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <a href="https://youtube.com/shorts/cMOd7x1AUas?si=OcQ1bKS0doS4R7Yh" target="_blank" class="video-link">
+                                <div class="video-box" style="border-color: var(--c-game);">
+                                    <img src="https://img.youtube.com/vi/cMOd7x1AUas/hqdefault.jpg" class="video-img" alt="Brawl Stars">
+                                    <div class="play-overlay"><i class="fas fa-play fa-3x" style="color:#fff"></i></div>
+                                </div>
+                            </a>
+                        </td>
+                        <td>
+                            <span class="title">Iraphahell și xSlayder pe Brawl Stars</span>
+                            <span class="desc">"xSlayder vrea să îți vadă statisticile". Un moment amuzant de colaborare.</span>
+                        </td>
+                        <td><span class="badge b-funny"><i class="fas fa-users"></i> Collab</span></td>
+                        <td><span style="color:var(--c-funny); font-weight:bold">FUNNY</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="trivia-section">
+            <h2 class="trivia-title"><i class="fas fa-brain"></i> xSlayder Trivia Challenge</h2>
+
+            <div class="question-card">
+                <div class="q-text">1. Care este numele real al lui xSlayder?</div>
+                <div class="answers-grid">
+                    <button class="ans-btn" onclick="checkAnswer(this, false)">Mihai</button>
+                    <button class="ans-btn" onclick="checkAnswer(this, true)">Marius Andronie</button>
+                    <button class="ans-btn" onclick="checkAnswer(this, false)">Andrei</button>
+                    <button class="ans-btn" onclick="checkAnswer(this, false)">Alexandru</button>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <div class="q-text">2. Ce mașină clasică a restaurat xSlayder pe canal?</div>
+                <div class="answers-grid">
+                    <button class="ans-btn" onclick="checkAnswer(this, false)">Lada 1200</button>
+                    <button class="ans-btn" onclick="checkAnswer(this, false)">Trabant</button>
+                    <button class="ans-btn" onclick="checkAnswer(this, true)">Dacia 1310</button>
+                    <button class="ans-btn" onclick="checkAnswer(this, false)">Dacia Logan</button>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <div class="q-text">3. Cum se numește pisica lui (British Shorthair)?</div>
+                <div class="answers-grid">
+                    <button class="ans-btn" onclick="checkAnswer(this, true)">Aurel</button>
+                    <button class="ans-btn" onclick="checkAnswer(this, false)">Aris</button>
+                    <button class="ans-btn" onclick="checkAnswer(this, false)">Tom</button>
+                    <button class="ans-btn" onclick="checkAnswer(this, false)">Felix</button>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <div class="q-text">4. Câte lubenițe are Granny în casă?</div>
+                <div class="answers-grid">
+                    <button class="ans-btn" onclick="checkAnswer(this, false)">50</button>
+                    <button class="ans-btn" onclick="checkAnswer(this, false)">100</button>
+                    <button class="ans-btn" onclick="checkAnswer(this, false)">69</button>
+                    <button class="ans-btn" onclick="checkAnswer(this, true)">67</button>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <div class="q-text">5. Ce joc l-a consacrat ca "Rege" pe Youtube România?</div>
+                <div class="answers-grid">
+                    <button class="ans-btn" onclick="checkAnswer(this, false)">Fortnite</button>
+                    <button class="ans-btn" onclick="checkAnswer(this, false)">CS:GO</button>
+                    <button class="ans-btn" onclick="checkAnswer(this, true)">Granny</button>
+                    <button class="ans-btn" onclick="checkAnswer(this, false)">FIFA</button>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <div class="q-text">6. Adevărat sau Fals: Te lasă Granny cu lubenițe în casă?</div>
+                <div class="answers-grid">
+                    <button class="ans-btn" onclick="checkAnswer(this, false)">Adevărat</button>
+                    <button class="ans-btn" onclick="checkAnswer(this, true)">Fals</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- FUNCTIA DE INTRARE (Porneste site-ul si muzica) ---
+        function enterSite() {
+            var intro = document.getElementById('intro-overlay');
+            var main = document.getElementById('main-site');
+            var audio = document.getElementById('bgMusic');
+
+            // 1. Facem Intro-ul sa dispara
+            intro.style.opacity = '0';
+            intro.style.visibility = 'hidden';
+
+            // 2. Facem Site-ul sa apara
+            main.style.opacity = '1';
+
+            // 3. Pornim Muzica
+            if(audio) {
+                audio.volume = 0.5; // Volum mediu
+                audio.play().catch(function(err) { console.log("Auto-play prevented", err); });
+            }
+        }
+
+        // --- SISTEM AUTOMAT DE PAUZA CAND SCHIMBI TABUL ---
+        document.addEventListener("visibilitychange", function() {
+            var audio = document.getElementById("bgMusic");
+            var intro = document.getElementById('intro-overlay');
+
+            if (!audio || !intro) return;
+
+            // Verificam daca userul a trecut de ecranul de start
+            var isSiteActive = (intro.style.opacity === '0');
+
+            if (document.hidden) {
+                // Userul a plecat din tab -> PAUZA
+                audio.pause();
+            } else {
+                // Userul a revenit -> PLAY (doar daca a intrat deja pe site)
+                if (isSiteActive) {
+                    audio.play();
+                }
+            }
+        });
+
+        // --- FUNCTIA PENTRU TRIVIA ---
+        function checkAnswer(btn, isCorrect) {
+            let parent = btn.parentElement;
+            let buttons = parent.getElementsByClassName('ans-btn');
+
+            // Dezactivam toate butoanele de la intrebare
+            for(let i = 0; i < buttons.length; i++) {
+                buttons[i].disabled = true;
+                buttons[i].style.cursor = 'default';
+            }
+
+            if(isCorrect) {
+                btn.classList.add('correct');
+                btn.innerHTML += ' <i class="fas fa-check"></i>';
+            } else {
+                btn.classList.add('wrong');
+                btn.innerHTML += ' <i class="fas fa-times"></i>';
+            }
+        }
+    </script>
+
+</body>
+</html>
